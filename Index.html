@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joga Warszawa</title>
+
+<style>
+:root {
+  --green:#5fa08c;
+  --bg:#f5f7f6;
+  --card:#ffffff;
+  --text:#1f2933;
+}
+
+body.dark {
+  --bg:#111827;
+  --card:#1f2937;
+  --text:#e5e7eb;
+}
+
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+
+header {
+  text-align:center;
+  padding:60px 20px;
+}
+
+.logo {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  font-size:24px;
+  font-weight:bold;
+  color:var(--green);
+}
+
+section {
+  max-width:1000px;
+  margin:auto;
+  padding:50px 20px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card {
+  background:var(--card);
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  background:var(--card);
+  border-radius:14px;
+  overflow:hidden;
+}
+
+th,td {
+  padding:14px;
+  text-align:center;
+}
+
+th {
+  background:var(--green);
+  color:white;
+}
+
+tr:nth-child(even) {
+  background:rgba(0,0,0,.04);
+}
+
+form {
+  max-width:450px;
+  margin:auto;
+  background:var(--card);
+  padding:30px;
+  border-radius:20px;
+}
+
+input,select,button {
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+button {
+  background:var(--green);
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+#darkBtn {
+  position:fixed;
+  top:15px;
+  right:15px;
+  border:none;
+  padding:10px 14px;
+  border-radius:50%;
+  background:var(--green);
+  color:white;
+  cursor:pointer;
+}
+
+footer {
+  text-align:center;
+  padding:30px;
+  opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<button id="darkBtn">🌙</button>
+
+<header>
+  <div class="logo">
+    <!-- LOGO SVG -->
+    <svg width="50" height="50" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="#5fa08c"/>
+      <path d="M50 28
+               C45 36 32 42 32 55
+               C32 70 46 72 50 62
+               C54 72 68 70 68 55
+               C68 42 55 36 50 28Z"
+            fill="white"/>
+      <circle cx="50" cy="22" r="6" fill="white"/>
+    </svg>
+    Joga Warszawa
+  </div>
+  <h1>Harmonia Ciała i Umysłu</h1>
+  <p>Studio jogi w centrum Warszawy</p>
+</header>
+
+<section>
+<h2>Dlaczego joga?</h2>
+<div class="grid">
+  <div class="card">🧘 Poprawia elastyczność i siłę</div>
+  <div class="card">🌿 Redukuje stres i napięcie</div>
+  <div class="card">💨 Poprawia oddech</div>
+  <div class="card">🧠 Wspiera spokój umysłu</div>
+</div>
+</section>
+
+<section>
+<h2>Grafik zajęć</h2>
+<table>
+<tr><th>Dzień</th><th>Godzina</th><th>Zajęcia</th></tr>
+<tr><td>Poniedziałek</td><td>18:00</td><td>Hatha Yoga</td></tr>
+<tr><td>Środa</td><td>19:00</td><td>Vinyasa Flow</td></tr>
+<tr><td>Piątek</td><td>17:30</td><td>Joga Relaksacyjna</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Cennik</h2>
+<div class="grid">
+  <div class="card">Pojedyncze wejście – <strong>40 zł</strong></div>
+  <div class="card">Karnet 4 wejścia – <strong>140 zł</strong></div>
+  <div class="card">Karnet miesięczny – <strong>220 zł</strong></div>
+</div>
+</section>
+
+<section>
+<h2>Zapisz się na zajęcia</h2>
+<form id="form">
+  <input name="name" placeholder="Imię i nazwisko" required>
+  <input name="email" type="email" placeholder="E-mail" required>
+  <select name="class">
+    <option>Hatha Yoga</option>
+    <option>Vinyasa Flow</option>
+    <option>Joga Relaksacyjna</option>
+  </select>
+  <button>Zapisz się</button>
+  <p id="msg"></p>
+</form>
+</section>
+
+<section>
+<h2>Lokalizacja</h2>
+<iframe
+ src="https://www.google.com/maps?q=centrum%20warszawa&output=embed"
+ width="100%" height="320"
+ style="border:0;border-radius:16px;">
+</iframe>
+</section>
+
+<footer>
+© 2026 Joga Warszawa
+</footer>
+
+<script>
+const btn=document.getElementById("darkBtn");
+btn.onclick=()=>{
+  document.body.classList.toggle("dark");
+  localStorage.dark=document.body.classList.contains("dark");
+};
+if(localStorage.dark==="true")document.body.classList.add("dark");
+
+document.getElementById("form").onsubmit=e=>{
+  e.preventDefault();
+  document.getElementById("msg").innerText="Dziękujemy za zapis 🧘‍♀️";
+  e.target.reset();
+};
+</script>
+
+</body>
+</html>
